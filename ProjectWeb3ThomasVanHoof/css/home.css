@@ -1,0 +1,209 @@
+main {
+  margin-top: 10px;
+  padding: 20px;
+}
+
+.containerMain {
+  display: flex;
+  flex-direction: column;
+}
+
+.Titels {
+  align-self: center;
+  text-align: center;
+}
+
+.Titels h3 {
+  font-size: 15px;
+}
+
+.Titels h2 {
+  font-size: 20px;
+}
+
+.Tekst,
+.Tekst2 {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  align-self: center;
+  text-align: center;
+}
+
+.Knop {
+  padding: 10px;
+  border: 1px solid var(--mainColour);
+  align-self: center;
+  text-align: center;
+
+  border-radius: 50px;
+  background-color: var(--mainColour);
+}
+
+.containerItems {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.containerItems h2 {
+  text-align: center;
+}
+
+.ItemSanhara,
+.ItemLunis,
+.ItemSoltharn {
+  text-align: center;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  flex: 1;
+}
+
+.ItemSanhara::before,
+.ItemLunis::before,
+.ItemSoltharn::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+.ItemSanhara,
+.ItemLunis,
+.ItemSoltharn {
+  background-image: url(../Assets/Kracht_van_Sanhara_500x500.png);
+}
+
+.ItemLunis {
+  background-image: url(../Assets/Genezing_van_Lunis_500x500.png);
+}
+
+.ItemSoltharn {
+  background-image: url(../Assets/Licht_van_Soltharn_500x500.png);
+}
+
+footer {
+  /* margin-top: 40px; */
+  padding: 10px;
+  height: 20px;
+}
+
+.container3 {
+  display: flex;
+  background-color: var(--mainColour);
+
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  position: relative;
+  margin-top: 35px;
+}
+
+.FotoAuteur {
+  height: 80px;
+  width: 80px;
+  border-radius: 100%;
+
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+/* Large screen (desktop) */
+@media screen and (min-width: 1040px) {
+
+  body {
+    min-width: 1040px;
+  }
+
+  .containerMain {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .containerItems {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "first second"
+      "first third";
+    gap: 10px;
+  }
+
+  .ItemLunis {
+    grid-area: "first";
+  }
+
+  .ItemSanhara {
+    grid-area: "second";
+  }
+
+  .ItemSoltharn {
+    grid-area: "third";
+  }
+
+  .containerText {
+    min-width: 500px;
+  }
+
+  .container3 {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .FotoAuteur {
+    position: static;
+    transform: none;
+    height: 100px;
+    width: 100px;
+  }
+
+  .FotoBio {
+    order: 1;
+  }
+
+  .BioKaartje {
+    flex: 1;
+    order: 2;
+  }
+}
+
+@media screen and (min-width: 669px) {
+  body {
+    min-width: 669px;
+  }
+
+  .containerMain {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .containerItems {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "first second"
+      "first third";
+    gap: 10px;
+  }
+
+  .ItemLunis {
+    grid-area: first;
+  }
+
+  .ItemSanhara {
+    grid-area: second;
+  }
+
+  .ItemSoltharn {
+    grid-area: third;
+  }
+
+  .containerText {
+    min-width: 350px;
+  }
+}

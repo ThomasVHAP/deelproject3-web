@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactPage</title>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/general.css">
+    <link rel="stylesheet" href="./css/contact.css">
+
+    <!-- leaflet imports for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="./Script/leafletMap.js"></script>
+
+</head>
+
+<body>
+    <header>
+        <img src="./Assets/LogoStore.png" alt="LogoStore">
+
+        <nav class="Navigatie">
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./shop.html">WebShop</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <input type="text" class="search-bar" placeholder="Zoeken...">
+    </header>
+    <main>
+        <div id="map"></div>
+        <form class="form" action="#" method="post">
+            <div class="pcTextBox">
+                <h2>Heeft U Vragen?</h2>
+                <p>Zoekt u antwoorden die dieper liggen dan de oppervlakte? Stel hier uw vraag! De schrijvers van deze
+                    plaats, geleid door de wijsheid van Starstone, zullen uw Kleitablet in overweging nemen en de
+                    inscripties ontcijferen.</p>
+            </div>
+            <label class="formItem" for="name">Naam
+                <input type="text" name="name" id="name">
+            </label>
+            <label class="formItem" for="email">E-mail
+                <input type="email" name="email" id="email">
+            </label>
+            <label class="formItem" for="contact">Wie Contacteren?
+                <select name="contact" id="contact">
+                    <option value="merchant">De koopman</option>
+                    <option value="shopbuilder">Maker van de winkel</option>
+                </select>
+            </label>
+            <label class="formItem" for="question">Vraag
+                <textarea name="question" id="question" rows="5"></textarea>
+            </label>
+            <div class="formButton">
+                <button type="submit">Bericht Verzenden</button>
+            </div>
+        </form>
+    </main>
+    <footer>
+        <div class="tradeMark">
+            <address>&copy; Bronze Age Webshop</address>
+        </div>
+    </footer>
+</body>
+
+</html>

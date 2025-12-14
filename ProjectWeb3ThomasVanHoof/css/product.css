@@ -1,0 +1,147 @@
+article {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.Text {
+  grid-area: text1;
+}
+
+.Text2 {
+  grid-area: text2;
+}
+
+article h2 {
+  margin: 15px 0px;
+  text-align: center;
+}
+
+article p {
+  margin: 10px 0px;
+  text-align: center;
+}
+
+figure {
+  background-size: cover;
+  background-position: center;
+  align-self: center;
+  height: 300px;
+  width: 300px;
+  margin: 5px;
+  display: flex;
+  align-items: end;
+}
+
+.itemSanhara {
+  background-image: url(../Assets/Kracht_van_Sanhara_500x500.png);
+}
+
+.itemLunis {
+  background-image: url(../Assets/Genezing_van_Lunis_500x500.png);
+}
+
+.itemSoltharn {
+  background-image: url(../Assets/Licht_van_Soltharn_500x500.png);
+}
+
+.itemTablet {
+  background-image: url(../Assets/Tablet_van_Eo_En_500x500.png);
+}
+
+.itemArmor {
+  background-image: url(../Assets/Phylakhoron_Harnas_500x500.png);
+}
+
+.itemKhopesh {
+  background-image: url(../Assets/Khopesh_van_het_Zonnevolk_500x500.png);
+}
+
+.containerItem {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h3,
+ol {
+
+  margin: 20px 0px;
+
+}
+
+button {
+
+  background-color: var(--mainColour);
+  border: solid 2px var(--mainColour);
+  border-radius: 50px;
+  padding: 10px;
+
+  text-align: center;
+
+  margin-bottom: 20px;
+}
+
+@media screen and (min-width: 668px) {
+
+  figure {
+    height: 400px;
+    width: 400px;
+    margin: 15px;
+
+  }
+
+  .Container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .containerItem {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+@media screen and (min-width: 1040px) {
+  article.Container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "image text"
+      "image specs";
+    gap: 40px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .Text {
+    grid-area: text;
+    text-align: left;
+    align-self: end;
+  }
+
+  .Text2 {
+    grid-area: specs;
+    text-align: left;
+    align-self: start;
+  }
+
+  figure {
+    grid-area: image;
+    justify-self: end;
+    margin: 0;
+    width: 400px;
+    height: 400px;
+  }
+  
+  article h2,
+  article p {
+    text-align: left;
+  }
+}
