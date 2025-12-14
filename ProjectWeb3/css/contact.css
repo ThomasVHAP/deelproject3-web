@@ -1,0 +1,187 @@
+/* Header column layout for mobile */
+header {
+    flex-direction: column;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Everything from the main */
+
+figcaption {
+    background-color: beige;
+    border-radius: 50px;
+    width: 100%;
+    padding: 10px;
+    margin: 5px;
+}
+
+.form {
+    width: 300px;
+    height: auto;
+    min-height: 300px;
+}
+
+.form,
+.formItem,
+.pcTextBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+}
+
+.formItem {
+    border: solid 2px grey;
+    width: 100%;
+    padding: 10px;
+    margin: 5px;
+    align-items: flex-start;
+}
+
+.formItem input,
+.formItem select,
+.formItem textarea {
+    width: 95%;
+    margin-top: 5px;
+}
+
+/* Horizontal layout for Name, Email, Contact (Mobile + Default) */
+label[for="name"],
+label[for="email"],
+label[for="contact"] {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+label[for="name"] input,
+label[for="email"] input,
+label[for="contact"] select {
+    width: 60%;
+}
+
+.formItem textarea {
+    /* Prevent horizontal resizing */
+    white-space: pre-wrap;
+    /* Ensure text wraps */
+    overflow-wrap: break-word;
+}
+
+.formButton {
+    border: solid 2px grey;
+    width: 50%;
+    padding: 10px;
+    margin: 5px;
+    text-align: center;
+}
+
+#map {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    /* Space between map and form */
+}
+
+.pcTextBox {
+    display: none;
+}
+
+/* Everything from the footer */
+
+footer {
+    margin: 20px;
+}
+
+@media screen and (min-width: 1040px) {
+    header {
+        flex-direction: row;
+    }
+
+    main {
+        display: flex;
+        flex-direction: row-reverse;
+        align-content: center;
+        justify-content: center;
+        gap: 50px;
+    }
+
+    #map {
+        display: block;
+        width: 500px;
+        height: 500px;
+        border-radius: 20px;
+    }
+
+    .form {
+        display: grid;
+        width: 500px;
+        height: auto;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "intro intro"
+            "name email"
+            "question question"
+            "button button";
+        gap: 10px;
+    }
+
+    .pcTextBox {
+        grid-area: intro;
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+    }
+
+    /* Assign Grid Areas */
+    label[for="name"] {
+        grid-area: name;
+    }
+
+    label[for="email"] {
+        grid-area: email;
+    }
+
+    label[for="question"] {
+        grid-area: question;
+    }
+
+    .formButton {
+        grid-area: button;
+        width: 50%;
+        /* Half size */
+        justify-self: start;
+        /* Align left */
+    }
+
+    label[for="contact"] {
+        display: none;
+    }
+
+    .formItem {
+        width: auto !important;
+        margin: 0;
+    }
+
+    .pcTextBox,
+    h2,
+    p {
+        margin: 10px;
+    }
+}
